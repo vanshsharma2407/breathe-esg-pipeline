@@ -1,0 +1,4 @@
+Meter_ID,Service_Address,Start_Date,End_Date,Usage,Unit,Tariff_Code
+ELEC-9932,123 Main St Bldg 4,2026-03-15,2026-04-14,14500.50,kWh,CML-L
+ELEC-9932,123 Main St Bldg 4,2026-04-15,2026-05-14,15200.00,kWh,CML-L
+ELEC-8811,Warehouse B,2026-03-10,2026-04-09,45.2,MWh,IND-H

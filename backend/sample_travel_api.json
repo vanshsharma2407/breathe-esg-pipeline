@@ -1,0 +1,26 @@
+{
+  "tenant_id": "YOUR-UUID-HERE",
+  "report_date": "2026-05-26",
+  "trips": [
+    {
+      "trip_id": "TRP-1001",
+      "traveler_email": "j.smith@client.com",
+      "origin": "JFK",
+      "destination": "LHR",
+      "travel_class": "Economy",
+      "distance": 5540,
+      "distance_unit": "miles",
+      "flight_date": "2026-05-10"
+    },
+    {
+      "trip_id": "TRP-1002",
+      "traveler_email": "m.jones@client.com",
+      "origin": "SFO",
+      "destination": "LAX",
+      "travel_class": "Business",
+      "distance": 543,
+      "distance_unit": "km",
+      "flight_date": "2026-05-12"
+    }
+  ]
+}
