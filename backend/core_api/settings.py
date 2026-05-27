@@ -36,7 +36,6 @@ DATABASES = {
     }
 }
 
-# This allows your React dashboard to securely grab the data!
 CORS_ALLOW_ALL_ORIGINS = True
 TEMPLATES = [
     {

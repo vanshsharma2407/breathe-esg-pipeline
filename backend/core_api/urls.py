@@ -9,11 +9,9 @@ from ingestion.models import EmissionRecord
 def get_records(request):
     """Sends the data to your React dashboard"""
     if request.method == 'GET':
-        # React asks for PENDING records by default
         status = request.GET.get('status', 'PENDING')
         records = EmissionRecord.objects.filter(status=status)
         
-        # Package the data safely so JSON doesn't crash
         data = []
         for r in records:
             row = {}
@@ -38,7 +36,6 @@ def update_record(request, record_id):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # The two bridges React is looking for:
     path('api/records/', get_records),
     path('api/records/<str:record_id>/review/', update_record),
 ]

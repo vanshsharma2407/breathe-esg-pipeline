@@ -4,7 +4,7 @@ import { getRecords, reviewRecord } from '../services/api';
 
 const Dashboard = () => {
   const [records, setRecords] = useState([]);
-  const [filter, setFilter] = useState('PENDING'); // Default view is what needs work
+  const [filter, setFilter] = useState('PENDING');
   const [loading, setLoading] = useState(true);
 
   const fetchRecords = async () => {
@@ -25,7 +25,7 @@ const Dashboard = () => {
   const handleReview = async (id, status) => {
     try {
       await reviewRecord(id, status);
-      // Remove the reviewed record from the current view to keep the inbox clean
+      
       setRecords(records.filter(record => record.id !== id));
     } catch (error) {
       alert("Failed to update record status. Check console.");

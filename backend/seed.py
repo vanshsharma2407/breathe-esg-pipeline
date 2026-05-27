@@ -3,11 +3,9 @@ import django
 from decimal import Decimal
 from datetime import date
 
-# 1. Turn Django on
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core_api.settings')
 django.setup()
 
-# 2. BYPASS MANAGE.PY AND FORCE THE TABLES TO BUILD
 from django.core.management import call_command
 print("Forcing database to build...")
 try:
@@ -17,7 +15,6 @@ try:
 except Exception as e:
     print("CRITICAL ERROR building tables:", e)
 
-# 3. Import the models (Now that the tables exist!)
 from ingestion.models import Tenant, DataSource, EmissionRecord
 
 print("Clearing old data...")
@@ -32,7 +29,6 @@ travel_source = DataSource.objects.create(tenant=tenant, source_type='TRAVEL_API
 
 print("Generating Emission Records...")
 
-# Original Record: Scope 1
 EmissionRecord.objects.create(
     tenant=tenant,
     source=sap_source,
@@ -45,7 +41,6 @@ EmissionRecord.objects.create(
     notes='Imported from SAP Material Ledger.'
 )
 
-# New Record: Scope 2
 EmissionRecord.objects.create(
     tenant=tenant,
     source=sap_source,
@@ -58,7 +53,6 @@ EmissionRecord.objects.create(
     notes='Monthly utility bill from regional provider.'
 )
 
-# New Record: Scope 3
 EmissionRecord.objects.create(
     tenant=tenant,
     source=travel_source,
